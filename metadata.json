@@ -1,0 +1,8 @@
+{
+  "uuid": "glassdock@gnel.local",
+  "name": "Glass dock",
+  "description": "A macOS-style glass Dock with magnification",
+  "shell-version": ["51"],
+  "settings-schema": "org.gnome.shell.extensions.glassdock",
+  "version-name": "2.1"
+}

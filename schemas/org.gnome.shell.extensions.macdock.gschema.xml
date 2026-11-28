@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.macdock" path="/org/gnome/shell/extensions/macdock/">
+    <key name="icon-size" type="i"><range min="32" max="80"/><default>52</default></key>
+    <key name="magnify" type="b"><default>true</default></key>
+    <key name="magnification" type="d"><range min="1.1" max="2.0"/><default>1.6</default></key>
+    <key name="glass-opacity" type="d"><range min="0.05" max="0.95"/><default>0.35</default></key>
+    <key name="blur" type="b"><default>false</default></key>
+    <key name="show-trash" type="b"><default>true</default></key>
+    <key name="apps-position" type="s">
+      <choices><choice value="start"/><choice value="end"/></choices>
+      <default>'end'</default>
+    </key>
+    <key name="position" type="s">
+      <choices><choice value="bottom"/><choice value="top"/><choice value="left"/><choice value="right"/></choices>
+      <default>'bottom'</default>
+    </key>
+    <key name="hide-mode" type="s">
+      <choices><choice value="never"/><choice value="windows"/><choice value="always"/></choices>
+      <default>'windows'</default>
+    </key>
+    <key name="minimize-on-click" type="b"><default>true</default></key>
+    <key name="animate-launch" type="b"><default>true</default></key>
+    <key name="show-indicators" type="b"><default>true</default></key>
+    <key name="show-recent" type="b"><default>false</default></key>
+    <key name="recent-apps" type="as"><default>[]</default></key>
+  </schema>
+</schemalist>
