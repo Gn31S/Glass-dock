@@ -381,7 +381,7 @@ class MacDock {
         });
         rightClick.connect('recognize', () => this._openMenu(app, item));
         item.actor.add_action(rightClick);
-        item.actor.connect('popup-menu', () => this._openMenu(app, item));
+        item.actor.connectObject('popup-menu', () => this._openMenu(app, item), this);
     }
 
     _activate(app, button, item) {
@@ -439,11 +439,11 @@ class MacDock {
                 showSingleWindows: true,
             });
             item.menu.setApp(app);
-            item.menu.connect('open-state-changed', (_m, open) => {
+            item.menu.connectObject('open-state-changed', (_m, open) => {
                 this._menuOpen = open;
                 if (!open)
                     this._queueLeaveCheck();
-            });
+            }, this);
             Main.uiGroup.add_child(item.menu.actor);
             item.manager = new PopupMenu.PopupMenuManager(item.actor);
             item.manager.addMenu(item.menu);
@@ -751,7 +751,9 @@ class MacDock {
         this._label.hide();
         this._menuOpen = false;
         this._items.forEach(item => {
+            item.menu?.disconnectObject(this);
             item.menu?.destroy();
+            item.actor.disconnectObject(this);
             item.actor.destroy();
         });
         this._items = [];
@@ -783,12 +785,20 @@ class MacDock {
             GLib.source_remove(this._overlapId);
         this._overlapId = 0;
         this._zoomTimeline?.stop();
+        this._zoomTimeline?.run_dispose();
         this._zoomTimeline = null;
-        this._content.remove_all_transitions();
+        this._content?.remove_all_transitions();
         this._removeChrome();
-        this._label.destroy();
-        this._area.destroy();
-        this._strut.destroy();
+        this._glass?.destroy();
+        this._glass = null;
+        this._content?.destroy();
+        this._content = null;
+        this._label?.destroy();
+        this._label = null;
+        this._area?.destroy();
+        this._area = null;
+        this._strut?.destroy();
+        this._strut = null;
     }
 }
 
