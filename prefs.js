@@ -49,7 +49,6 @@ export default class MacDockPreferences extends ExtensionPreferences {
 
         const windows = addGroup('Windows and apps');
         toggle(windows, 'minimize-on-click', 'Click the active app to minimize');
-        // A system-wide GNOME setting, as in macOS "Desktop & Dock"
         const wm = new Gio.Settings({schema_id: 'org.gnome.desktop.wm.preferences'});
         choice(windows, wm, 'action-double-click-titlebar', 'Double-click a title bar to',
             {'toggle-maximize': 'Maximize', 'minimize': 'Minimize', 'none': 'Do nothing'});
@@ -63,5 +62,23 @@ export default class MacDockPreferences extends ExtensionPreferences {
         choice(look, settings, 'apps-position', 'Apps button position',
             {start: 'Start of dock', end: 'End of dock'});
         toggle(look, 'show-trash', 'Show Trash');
+
+        const behavior = addGroup('Workspaces & Monitors');
+        toggle(behavior, 'isolate-workspaces', 'Isolate workspaces',
+            'Show running indicators and previews only for the current workspace');
+        toggle(behavior, 'follow-monitor', 'Follow active monitor',
+            'Move the dock to the monitor where the cursor is located');
+
+        const macos = addGroup('macOS 26 / Sequoia Features');
+        toggle(macos, 'liquid-glass', 'Liquid Glass effect',
+            'Dynamic inner highlight border, enhanced gradient feel and deeper shadow');
+        toggle(macos, 'show-downloads', 'Downloads Stack',
+            'Show recent downloads popup menu next to the Trash icon');
+        toggle(macos, 'animated-tooltip', 'Animated glass tooltips',
+            'Smooth fade-in glass pill label when hovering over icons');
+        toggle(macos, 'show-spacers', 'Extra section spacers',
+            'Add wider clean spacing between favorites, running apps and stacks');
+        toggle(macos, 'progress-bar', 'Live progress bars',
+            'Display a subtle progress bar under icons during active tasks');
     }
 }
